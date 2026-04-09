@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Greenden</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --green-deep:#1a3c2e; --green-mid:#2d6a4f; --green-light:#52b788; --green-pale:#b7e4c7; --cream:#f8f4ec; --amber:#d4a843; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--green-deep); overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Playfair Display',serif; }
+    nav { position:fixed; top:0; width:100%; z-index:50; background:rgba(248,244,236,0.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(82,183,136,0.2); }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:var(--green-light); transition:width .3s ease; }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    #menu-toggle:checked ~ #mobile-menu { display:flex; }
+    .section-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(82,183,136,0.12); border:1px solid rgba(82,183,136,0.3); color:var(--green-mid); font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; padding:6px 16px; border-radius:999px; }
+    .btn-primary { background:var(--green-light); color:white; padding:14px 32px; border-radius:999px; font-weight:500; transition:all 0.3s ease; display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none; }
+    .btn-primary:hover { background:var(--green-mid); transform:translateY(-2px); box-shadow:0 8px 24px rgba(82,183,136,0.4); }
+    .input-field { width:100%; padding:14px 18px; border-radius:14px; border:1.5px solid rgba(82,183,136,0.25); background:white; font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--green-deep); outline:none; transition:border-color 0.3s ease, box-shadow 0.3s ease; }
+    .input-field:focus { border-color:var(--green-light); box-shadow:0 0 0 4px rgba(82,183,136,0.1); }
+    .input-field::placeholder { color:#9ca3af; }
+    .contact-card { background:white; border-radius:20px; padding:24px; border:1px solid rgba(82,183,136,0.15); display:flex; align-items:flex-start; gap:16px; transition:transform 0.3s ease, box-shadow 0.3s ease; }
+    .contact-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(26,60,46,0.1); }
+    .contact-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .hero-contact { background:linear-gradient(135deg,#0f2419 0%,#1a3c2e 50%,#2d6a4f 100%); padding-top:100px; padding-bottom:60px; position:relative; overflow:hidden; }
+    .blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:0.15; }
+    .faq-item { border-bottom:1px solid rgba(82,183,136,0.15); }
+    .faq-question { cursor:pointer; padding:18px 0; display:flex; justify-content:space-between; align-items:center; font-weight:500; }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.3s ease; font-size:0.9rem; color:#6b7280; line-height:1.7; }
+    .faq-item.open .faq-answer { max-height:200px; padding-bottom:18px; }
+    .faq-arrow { transition:transform 0.3s ease; font-size:1.2rem; color:var(--green-light); }
+    .faq-item.open .faq-arrow { transform:rotate(45deg); }
+    .success-msg { display:none; text-align:center; padding:20px; background:rgba(82,183,136,0.1); border-radius:14px; border:1px solid rgba(82,183,136,0.3); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-lg" style="background:var(--green-mid);">🌿</div>
+      <span class="text-xl font-bold tracking-tight" style="font-family:'Playfair Display',serif; color:var(--green-deep);">Greenden</span>
+    </a>
+    <div class="hidden md:flex items-center gap-10">
+      <a href="index.html" class="nav-link text-sm font-medium" style="color:var(--green-deep);">Home</a>
+      <a href="products.html" class="nav-link text-sm font-medium" style="color:var(--green-deep);">Products</a>
+      <a href="contact.html" class="nav-link active text-sm font-medium" style="color:var(--green-deep);">Contact</a>
+    </div>
+    <a href="products.html" class="hidden md:inline-flex btn-primary text-sm" style="padding:10px 24px;">Shop Plants →</a>
+    <label class="md:hidden cursor-pointer" for="menu-toggle">
+      <div class="flex flex-col gap-1.5 w-6">
+        <span class="block h-0.5 rounded" style="background:var(--green-deep);"></span>
+        <span class="block h-0.5 rounded" style="background:var(--green-deep);"></span>
+        <span class="block h-0.5 rounded" style="background:var(--green-deep);"></span>
+      </div>
+    </label>
+    <input type="checkbox" id="menu-toggle" class="hidden"/>
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 flex-col gap-2 px-6 py-4 border-t" style="background:var(--cream); border-color:rgba(82,183,136,0.2);">
+      <a href="index.html" class="py-2 text-sm font-medium" style="color:var(--green-deep);">Home</a>
+      <a href="products.html" class="py-2 text-sm font-medium" style="color:var(--green-deep);">Products</a>
+      <a href="contact.html" class="py-2 text-sm font-medium" style="color:var(--green-deep);">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-contact">
+  <div class="blob w-80 h-80 top-0 right-0" style="background:var(--green-light);"></div>
+  <div class="blob w-60 h-60 bottom-0 left-10" style="background:var(--amber);"></div>
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <div class="section-badge mx-auto mb-6" style="background:rgba(82,183,136,0.15); border-color:rgba(82,183,136,0.3); color:var(--green-pale);">💬 We're Here to Help</div>
+    <h1 class="text-5xl md:text-6xl font-bold mb-5" style="color:white;">Get in <em style="color:var(--green-light);">Touch</em></h1>
+    <p class="text-lg max-w-xl mx-auto" style="color:rgba(183,228,199,0.85);">Our plant experts are ready to help you find the perfect greenery for your space. We reply within 4 hours.</p>
+    <!-- Quick info bar -->
+    <div class="flex flex-wrap justify-center gap-8 mt-10">
+      <div class="flex items-center gap-2 text-sm" style="color:rgba(183,228,199,0.9);">
+        <span>⏱️</span> Reply in &lt;4 hours
+      </div>
+      <div class="flex items-center gap-2 text-sm" style="color:rgba(183,228,199,0.9);">
+        <span>📞</span> Mon–Sat, 9am–7pm
+      </div>
+      <div class="flex items-center gap-2 text-sm" style="color:rgba(183,228,199,0.9);">
+        <span>🌿</span> Expert botanists on staff
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT INFO CARDS -->
+<section class="py-16 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+      <div class="contact-card reveal">
+        <div class="contact-icon" style="background:rgba(82,183,136,0.1);">📧</div>
+        <div>
+          <h3 class="font-semibold mb-1">Email Us</h3>
+          <p class="text-sm mb-1" style="color:#6b7280;">Quick & detailed support</p>
+          <a href="mailto:hello@greenden.in" class="text-sm font-medium" style="color:var(--green-mid);">hello@greenden.in</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-icon" style="background:rgba(212,168,67,0.1);">📞</div>
+        <div>
+          <h3 class="font-semibold mb-1">Call Us</h3>
+          <p class="text-sm mb-1" style="color:#6b7280;">Mon–Sat, 9am to 7pm</p>
+          <a href="tel:+919876543210" class="text-sm font-medium" style="color:var(--green-mid);">+91 98765 43210</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-icon" style="background:rgba(124,58,237,0.1);">💬</div>
+        <div>
+          <h3 class="font-semibold mb-1">WhatsApp</h3>
+          <p class="text-sm mb-1" style="color:#6b7280;">Fastest response</p>
+          <a href="#" class="text-sm font-medium" style="color:var(--green-mid);">Chat Now →</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-icon" style="background:rgba(239,68,68,0.1);">📍</div>
+        <div>
+          <h3 class="font-semibold mb-1">Visit Store</h3>
+          <p class="text-sm mb-1" style="color:#6b7280;">Come see us</p>
+          <p class="text-sm font-medium" style="color:var(--green-mid);">Thanjavur, Tamil Nadu</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT: Form + Sidebar -->
+    <div class="grid lg:grid-cols-5 gap-12 items-start">
+      <!-- FORM (3 cols) -->
+      <div class="lg:col-span-3 reveal">
+        <div class="bg-white rounded-2xl p-8 md:p-10" style="border:1px solid rgba(82,183,136,0.15); box-shadow:0 4px 40px rgba(26,60,46,0.07);">
+          <h2 class="text-3xl font-bold mb-2">Send a Message</h2>
+          <p class="text-sm mb-8" style="color:#9ca3af;">Fill in the form and our team will get back to you within 4 hours.</p>
+
+          <div id="successMsg" class="success-msg mb-6">
+            <div class="text-3xl mb-2">🌱</div>
+            <p class="font-semibold" style="color:var(--green-mid);">Message sent! We'll reply within 4 hours.</p>
+          </div>
+
+          <div class="flex flex-col gap-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-2" for="fname">First Name *</label>
+                <input type="text" id="fname" class="input-field" placeholder="Priya"/>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2" for="lname">Last Name</label>
+                <input type="text" id="lname" class="input-field" placeholder="Sharma"/>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" for="email">Email Address *</label>
+              <input type="email" id="email" class="input-field" placeholder="priya@email.com"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="input-field" placeholder="+91 98765 43210"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" for="subject">Subject *</label>
+              <select id="subject" class="input-field" style="appearance:none; cursor:pointer;">
+                <option value="">Select a topic…</option>
+                <option>🌿 Plant Recommendations</option>
+                <option>📦 Order & Delivery</option>
+                <option>🔄 Returns & Exchanges</option>
+                <option>🌱 Plant Care Advice</option>
+                <option>💼 Bulk / Corporate Orders</option>
+                <option>🎁 Gift Services</option>
+                <option>❓ Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2" for="msg">Your Message *</label>
+              <textarea id="msg" class="input-field" rows="5" placeholder="Tell us what you need — the more detail, the better we can help!"></textarea>
+            </div>
+
+            <!-- Upload -->
+            <div>
+              <label class="block text-sm font-medium mb-2">Attach a Photo (optional)</label>
+              <label for="fileUpload" class="flex items-center gap-3 cursor-pointer rounded-xl p-4 border border-dashed text-sm" style="border-color:rgba(82,183,136,0.4); color:#6b7280; background:rgba(82,183,136,0.03);">
+                <span class="text-2xl">📎</span>
+                <span>Click to upload your plant photo</span>
+              </label>
+              <input type="file" id="fileUpload" class="hidden" accept="image/*"/>
+            </div>
+
+            <button class="btn-primary justify-center text-base" onclick="submitForm()" style="padding:15px;">
+              Send Message 🌿
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR (2 cols) -->
+      <div class="lg:col-span-2 flex flex-col gap-6">
+
+        <!-- Hours card -->
+        <div class="bg-white rounded-2xl p-7 reveal" style="border:1px solid rgba(82,183,136,0.15);">
+          <h3 class="font-bold text-lg mb-5 flex items-center gap-2">⏰ Store Hours</h3>
+          <div class="flex flex-col gap-3">
+            <div class="flex justify-between items-center pb-3" style="border-bottom:1px solid rgba(82,183,136,0.1);">
+              <span class="text-sm font-medium">Monday – Friday</span>
+              <span class="text-sm" style="color:var(--green-mid);">9:00 AM – 7:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center pb-3" style="border-bottom:1px solid rgba(82,183,136,0.1);">
+              <span class="text-sm font-medium">Saturday</span>
+              <span class="text-sm" style="color:var(--green-mid);">9:00 AM – 5:00 PM</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-sm font-medium">Sunday</span>
+              <span class="text-sm" style="color:#ef4444;">Closed</span>
+            </div>
+          </div>
+          <div class="mt-5 flex items-center gap-2 text-xs px-3 py-2 rounded-full" style="background:rgba(82,183,136,0.1); color:var(--green-mid); width:fit-content;">
+            <span class="w-2 h-2 rounded-full" style="background:var(--green-light);"></span>
+            We're open now!
+          </div>
+        </div>
+
+        <!-- Map card -->
+        <div class="bg-white rounded-2xl overflow-hidden reveal" style="border:1px solid rgba(82,183,136,0.15);">
+          <div class="h-44 flex items-center justify-center text-5xl" style="background:linear-gradient(135deg,#d8f3dc,#b7e4c7);">🗺️</div>
+          <div class="p-5">
+            <h3 class="font-bold mb-1">Our Store Location</h3>
+            <p class="text-sm mb-3" style="color:#6b7280;">12, Gandhi Road, Thanjavur<br/>Tamil Nadu – 613 001</p>
+            <a href="https://maps.google.com" target="_blank" class="text-sm font-medium flex items-center gap-1" style="color:var(--green-mid);">📍 Open in Maps →</a>
+          </div>
+        </div>
+
+        <!-- Social card -->
+        <div class="bg-white rounded-2xl p-7 reveal" style="border:1px solid rgba(82,183,136,0.15);">
+          <h3 class="font-bold text-lg mb-5">Follow Us 🌱</h3>
+          <div class="flex flex-col gap-3">
+            <a href="#" class="flex items-center gap-3 text-sm font-medium py-2 px-4 rounded-xl transition-colors hover:text-white" style="color:var(--green-deep); background:rgba(82,183,136,0.07); transition:background 0.3s ease;" onmouseover="this.style.background='var(--green-light)'; this.style.color='white'" onmouseout="this.style.background='rgba(82,183,136,0.07)'; this.style.color='var(--green-deep)'">
+              <span class="text-xl">📷</span> Instagram @greenden.in
+            </a>
+            <a href="#" class="flex items-center gap-3 text-sm font-medium py-2 px-4 rounded-xl" style="color:var(--green-deep); background:rgba(82,183,136,0.07); transition:background 0.3s ease;" onmouseover="this.style.background='var(--green-light)'; this.style.color='white'" onmouseout="this.style.background='rgba(82,183,136,0.07)'; this.style.color='var(--green-deep)'">
+              <span class="text-xl">▶️</span> YouTube: Greenden Care Tips
+            </a>
+            <a href="#" class="flex items-center gap-3 text-sm font-medium py-2 px-4 rounded-xl" style="color:var(--green-deep); background:rgba(82,183,136,0.07); transition:background 0.3s ease;" onmouseover="this.style.background='var(--green-light)'; this.style.color='white'" onmouseout="this.style.background='rgba(82,183,136,0.07)'; this.style.color='var(--green-deep)'">
+              <span class="text-xl">💬</span> WhatsApp Community
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-20 px-6" style="background:linear-gradient(180deg,var(--cream),rgba(183,228,199,0.15));">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <div class="section-badge mx-auto mb-4">FAQ</div>
+      <h2 class="text-4xl font-bold mt-4">Common <em>Questions</em></h2>
+    </div>
+    <div class="bg-white rounded-2xl p-8 reveal" style="border:1px solid rgba(82,183,136,0.15);">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you deliver across India?</span><span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-answer">Yes! We ship to all major cities across India. Standard delivery takes 3–5 business days. Free delivery on orders above ₹999. Same-day delivery is available in Thanjavur, Chennai, and Bangalore.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>What if my plant arrives damaged?</span><span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-answer">We offer a 7-day return and replacement policy. If your plant arrives damaged, take a photo and contact us within 24 hours. We'll send a replacement at no extra cost or provide a full refund.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you offer bulk / corporate orders?</span><span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-answer">Absolutely! We offer special pricing and custom packages for offices, hotels, events, and gifting. Contact us via email or phone and our corporate team will get back to you within 2 hours.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I care for my plant after delivery?</span><span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-answer">Every plant comes with a detailed care card. We also have a YouTube channel and WhatsApp community with weekly care tips. For specific questions, our expert team is always available via chat or email.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I customise a plant gift box?</span><span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-answer">Yes! We offer beautiful gift boxes with custom messages, ribbons, and plant selections based on the recipient's preferences. Contact us at least 48 hours before the desired delivery date for gift orders.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="py-20 px-6" style="background:var(--green-deep);">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <div class="text-5xl mb-5">🌿</div>
+    <h2 class="text-4xl font-bold mb-4" style="color:white;">Still Have Questions?</h2>
+    <p class="mb-8" style="color:var(--green-pale);">Our plant lovers team is just a message away. We're passionate about helping you grow.</p>
+    <a href="mailto:hello@greenden.in" class="btn-primary" style="background:var(--green-light);">Email Us Now →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6" style="background:#0f2419; color:rgba(183,228,199,0.7);">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-white" style="background:var(--green-mid);">🌿</div>
+          <span class="font-bold" style="font-family:'Playfair Display',serif; color:white;">Greenden</span>
+        </div>
+        <p class="text-sm leading-relaxed">Bringing nature indoors, one plant at a time.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3 text-xs tracking-widest uppercase" style="color:var(--green-light);">Navigate</h4>
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="products.html" class="hover:text-white transition-colors">Products</a>
+          <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3 text-xs tracking-widest uppercase" style="color:var(--green-light);">Contact</h4>
+        <div class="flex flex-col gap-2 text-sm">
+          <span>📧 hello@greenden.in</span>
+          <span>📞 +91 98765 43210</span>
+          <span>📍 Thanjavur, Tamil Nadu</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3 text-xs tracking-widest uppercase" style="color:var(--green-light);">Follow</h4>
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="#" class="hover:text-white transition-colors">📷 Instagram</a>
+          <a href="#" class="hover:text-white transition-colors">▶️ YouTube</a>
+          <a href="#" class="hover:text-white transition-colors">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs" style="border-top:1px solid rgba(82,183,136,0.12);">
+      <span>© 2024 Greenden. All rights reserved.</span>
+      <span>Made with 💚 for plant lovers everywhere</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('msg').value.trim();
+    if (!fname || !email || !msg) {
+      alert('Please fill in all required fields (Name, Email, Message).');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('subject').value = '';
+    document.getElementById('msg').value = '';
+    setTimeout(() => document.getElementById('successMsg').style.display = 'none', 5000);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 60);
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

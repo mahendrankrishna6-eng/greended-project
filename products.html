@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – Greenden</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --green-deep:#1a3c2e; --green-mid:#2d6a4f; --green-light:#52b788; --green-pale:#b7e4c7; --cream:#f8f4ec; --amber:#d4a843; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--green-deep); overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Playfair Display',serif; }
+    nav { position:fixed; top:0; width:100%; z-index:50; background:rgba(248,244,236,0.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(82,183,136,0.2); }
+    .nav-link { position:relative; }
+    .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px; background:var(--green-light); transition:width .3s ease; }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    #menu-toggle:checked ~ #mobile-menu { display:flex; }
+    .section-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(82,183,136,0.12); border:1px solid rgba(82,183,136,0.3); color:var(--green-mid); font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; padding:6px 16px; border-radius:999px; }
+    .btn-primary { background:var(--green-light); color:white; padding:14px 32px; border-radius:999px; font-weight:500; transition:all 0.3s ease; display:inline-flex; align-items:center; gap:8px; }
+    .btn-primary:hover { background:var(--green-mid); transform:translateY(-2px); box-shadow:0 8px 24px rgba(82,183,136,0.4); }
+    .card { background:white; border-radius:20px; overflow:hidden; transition:transform 0.3s ease,box-shadow 0.3s ease; border:1px solid rgba(82,183,136,0.12); }
+    .card:hover { transform:translateY(-8px); box-shadow:0 24px 48px rgba(26,60,46,0.14); }
+    .filter-btn { padding:8px 20px; border-radius:999px; font-size:0.85rem; font-weight:500; cursor:pointer; transition:all 0.3s ease; border:1.5px solid rgba(82,183,136,0.3); color:var(--green-mid); background:transparent; }
+    .filter-btn.active, .filter-btn:hover { background:var(--green-mid); color:white; border-color:var(--green-mid); }
+    .product-card { display:none; }
+    .product-card.show { display:block; }
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease,transform 0.6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .hero-products { background:linear-gradient(135deg,#0f2419 0%,#1a3c2e 50%,#2d6a4f 100%); padding-top:100px; padding-bottom:60px; }
+    .search-bar { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); border-radius:999px; padding:12px 20px; color:white; width:100%; outline:none; }
+    .search-bar::placeholder { color:rgba(255,255,255,0.5); }
+    .badge-new { background:var(--amber); color:white; }
+    .badge-best { background:var(--green-mid); color:white; }
+    .badge-rare { background:#7c3aed; color:white; }
+    .badge-sale { background:#dc2626; color:white; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-lg" style="background:var(--green-mid);">🌿</div>
+      <span class="text-xl font-bold tracking-tight" style="font-family:'Playfair Display',serif; color:var(--green-deep);">Greenden</span>
+    </a>
+    <div class="hidden md:flex items-center gap-10">
+      <a href="index.html" class="nav-link text-sm font-medium" style="color:var(--green-deep);">Home</a>
+      <a href="products.html" class="nav-link active text-sm font-medium" style="color:var(--green-deep);">Products</a>
+      <a href="contact.html" class="nav-link text-sm font-medium" style="color:var(--green-deep);">Contact</a>
+    </div>
+    <a href="contact.html" class="hidden md:inline-flex btn-primary text-sm" style="padding:10px 24px;">Get Help →</a>
+    <label class="md:hidden cursor-pointer" for="menu-toggle">
+      <div class="flex flex-col gap-1.5 w-6">
+        <span class="block h-0.5 rounded" style="background:var(--green-deep);"></span>
+        <span class="block h-0.5 rounded" style="background:var(--green-deep);"></span>
+        <span class="block h-0.5 rounded" style="background:var(--green-deep);"></span>
+      </div>
+    </label>
+    <input type="checkbox" id="menu-toggle" class="hidden"/>
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 flex-col gap-2 px-6 py-4 border-t" style="background:var(--cream); border-color:rgba(82,183,136,0.2);">
+      <a href="index.html" class="py-2 text-sm font-medium" style="color:var(--green-deep);">Home</a>
+      <a href="products.html" class="py-2 text-sm font-medium" style="color:var(--green-deep);">Products</a>
+      <a href="contact.html" class="py-2 text-sm font-medium" style="color:var(--green-deep);">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-products">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-10">
+      <div class="section-badge mx-auto mb-5" style="background:rgba(82,183,136,0.15); border-color:rgba(82,183,136,0.3); color:var(--green-pale);">🌱 Our Collection</div>
+      <h1 class="text-5xl md:text-6xl font-bold mb-4" style="color:white;">Find Your <em style="color:var(--green-light);">Perfect Plant</em></h1>
+      <p class="text-lg max-w-xl mx-auto" style="color:rgba(183,228,199,0.85);">180+ hand-selected varieties for every space and skill level.</p>
+    </div>
+    <!-- Search -->
+    <div class="max-w-lg mx-auto relative mb-10">
+      <span class="absolute left-5 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+      <input type="text" id="searchInput" class="search-bar pl-12" placeholder="Search plants…" oninput="filterProducts()"/>
+    </div>
+    <!-- Stats -->
+    <div class="flex flex-wrap justify-center gap-8 pb-4">
+      <div class="text-center"><div class="text-3xl font-bold" style="font-family:'Playfair Display',serif; color:var(--green-light);">180+</div><div class="text-xs mt-1" style="color:rgba(183,228,199,0.7);">Varieties</div></div>
+      <div class="text-center"><div class="text-3xl font-bold" style="font-family:'Playfair Display',serif; color:var(--green-light);">₹199</div><div class="text-xs mt-1" style="color:rgba(183,228,199,0.7);">Starting Price</div></div>
+      <div class="text-center"><div class="text-3xl font-bold" style="font-family:'Playfair Display',serif; color:var(--green-light);">Free</div><div class="text-xs mt-1" style="color:rgba(183,228,199,0.7);">Delivery >₹999</div></div>
+      <div class="text-center"><div class="text-3xl font-bold" style="font-family:'Playfair Display',serif; color:var(--green-light);">7-day</div><div class="text-xs mt-1" style="color:rgba(183,228,199,0.7);">Return Policy</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER + GRID -->
+<section class="py-16 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-3 mb-12 justify-center reveal">
+      <button class="filter-btn active" onclick="filterBy('all', this)">All Plants</button>
+      <button class="filter-btn" onclick="filterBy('indoor', this)">Indoor</button>
+      <button class="filter-btn" onclick="filterBy('succulent', this)">Succulents</button>
+      <button class="filter-btn" onclick="filterBy('flowering', this)">Flowering</button>
+      <button class="filter-btn" onclick="filterBy('herb', this)">Herbs</button>
+      <button class="filter-btn" onclick="filterBy('rare', this)">Rare</button>
+      <button class="filter-btn" onclick="filterBy('air', this)">Air Purifiers</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+      <!-- 1 -->
+      <div class="card product-card show reveal" data-category="indoor" data-name="monstera deliciosa">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#d8f3dc,#b7e4c7);">
+          🌿<span class="absolute top-3 right-3 text-xs px-2 py-1 rounded-full badge-best">Bestseller</span>
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Indoor</p>
+          <h3 class="font-bold mb-1">Monstera Deliciosa</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Low light · Easy care</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹599</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★★ (142)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="card product-card show reveal" data-category="indoor" data-name="snake plant sansevieria">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#e9f5db,#cfe1b9);">
+          🪴<span class="absolute top-3 right-3 text-xs px-2 py-1 rounded-full badge-new">New</span>
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Indoor</p>
+          <h3 class="font-bold mb-1">Snake Plant</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Any light · Drought-tolerant</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹449</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★☆ (98)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="card product-card show reveal" data-category="succulent" data-name="cactus desert mix succulent">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+          🌵
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Succulent</p>
+          <h3 class="font-bold mb-1">Desert Cactus Mix</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Full sun · Very easy</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹299</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★★ (76)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="card product-card show reveal" data-category="flowering" data-name="peace lily white flower">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">
+          🌸<span class="absolute top-3 right-3 text-xs px-2 py-1 rounded-full badge-best">Top Rated</span>
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Flowering</p>
+          <h3 class="font-bold mb-1">Peace Lily</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Low light · Air purifier</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹699</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★★ (203)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="card product-card show reveal" data-category="herb" data-name="basil tulsi herb kitchen">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">
+          🌿
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Herb</p>
+          <h3 class="font-bold mb-1">Basil & Tulsi Set</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Bright light · Edible</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹349</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★☆ (64)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="card product-card show reveal" data-category="rare" data-name="fiddle leaf fig rare large">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+          🌳<span class="absolute top-3 right-3 text-xs px-2 py-1 rounded-full badge-rare">Rare</span>
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Rare</p>
+          <h3 class="font-bold mb-1">Fiddle Leaf Fig</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Bright indirect · Statement</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹1,299</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★★ (47)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="card product-card show reveal" data-category="air" data-name="areca palm air purifier">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);">
+          🌴
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Air Purifier</p>
+          <h3 class="font-bold mb-1">Areca Palm</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Bright light · Large</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹899</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★☆ (88)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="card product-card show reveal" data-category="succulent" data-name="echeveria succulent rosette">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#fff1f2,#ffe4e6);">
+          🌺<span class="absolute top-3 right-3 text-xs px-2 py-1 rounded-full badge-sale">Sale</span>
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Succulent</p>
+          <h3 class="font-bold mb-1">Echeveria Rosette</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Full sun · Compact</p>
+          <div class="flex justify-between items-center">
+            <div><span class="font-bold text-lg" style="color:var(--green-mid);">₹199</span><span class="text-xs line-through ml-2" style="color:#9ca3af;">₹299</span></div>
+            <span class="text-xs" style="color:#9ca3af;">★★★★★ (119)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="card product-card show reveal" data-category="indoor" data-name="pothos golden money plant">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);">
+          🍃
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Indoor</p>
+          <h3 class="font-bold mb-1">Golden Pothos</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Any light · Trailing</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹249</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★★ (231)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="card product-card show reveal" data-category="flowering" data-name="anthurium red flamingo flower">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#fee2e2,#fecaca);">
+          🌹<span class="absolute top-3 right-3 text-xs px-2 py-1 rounded-full badge-new">New</span>
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Flowering</p>
+          <h3 class="font-bold mb-1">Anthurium Red</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Bright indirect · Exotic</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹749</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★☆ (56)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="card product-card show reveal" data-category="herb" data-name="mint rosemary herb garden">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0);">
+          🌱
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Herb</p>
+          <h3 class="font-bold mb-1">Mint & Rosemary</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Full sun · Culinary</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹279</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★☆ (41)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="card product-card show reveal" data-category="rare" data-name="alocasia zebrina rare exotic">
+        <div class="h-48 flex items-center justify-center text-7xl relative" style="background:linear-gradient(135deg,#faf5ff,#ede9fe);">
+          🌿<span class="absolute top-3 right-3 text-xs px-2 py-1 rounded-full badge-rare">Rare</span>
+        </div>
+        <div class="p-5">
+          <p class="text-xs mb-1 font-medium" style="color:var(--green-light);">Rare</p>
+          <h3 class="font-bold mb-1">Alocasia Zebrina</h3>
+          <p class="text-xs mb-3" style="color:#9ca3af;">Bright indirect · Exotic</p>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-lg" style="color:var(--green-mid);">₹1,799</span>
+            <span class="text-xs" style="color:#9ca3af;">★★★★★ (23)</span>
+          </div>
+          <button class="btn-primary w-full justify-center text-sm mt-4" style="padding:9px;">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- No Results -->
+    <div id="noResults" class="hidden text-center py-20">
+      <div class="text-5xl mb-4">🌵</div>
+      <h3 class="text-xl font-bold mb-2">No plants found</h3>
+      <p class="text-sm" style="color:#9ca3af;">Try a different search term or browse all categories.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLE SECTION -->
+<section class="py-20 px-6" style="background:linear-gradient(135deg,#1a3c2e,#2d6a4f);">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <div class="section-badge mx-auto mb-4" style="background:rgba(82,183,136,0.15); border-color:rgba(82,183,136,0.3); color:var(--green-pale);">Special Bundles</div>
+      <h2 class="text-4xl font-bold mt-4" style="color:white;">Save More, <em style="color:var(--green-light);">Plant More</em></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl p-7 reveal" style="background:rgba(255,255,255,0.07); border:1px solid rgba(82,183,136,0.25);">
+        <div class="text-4xl mb-4">🌿🪴🌱</div>
+        <h3 class="text-xl font-bold mb-2" style="color:white;">Starter Kit</h3>
+        <p class="text-sm mb-5" style="color:rgba(183,228,199,0.8);">3 easy-care indoor plants perfect for beginners. Includes care guide.</p>
+        <div class="flex items-center justify-between">
+          <div><span class="text-2xl font-bold" style="color:var(--green-light);">₹999</span><span class="text-sm line-through ml-2" style="color:rgba(183,228,199,0.5);">₹1,347</span></div>
+          <a href="contact.html" class="btn-primary text-sm" style="padding:9px 20px; background:var(--green-light);">Order</a>
+        </div>
+      </div>
+      <div class="rounded-2xl p-7 reveal" style="background:rgba(255,255,255,0.07); border:1px solid var(--amber);">
+        <div class="text-4xl mb-4">🌸🌺🌹</div>
+        <div class="inline-block text-xs px-2 py-1 rounded-full mb-3" style="background:var(--amber); color:white;">Most Popular</div>
+        <h3 class="text-xl font-bold mb-2" style="color:white;">Bloom Bundle</h3>
+        <p class="text-sm mb-5" style="color:rgba(183,228,199,0.8);">4 stunning flowering plants to brighten any room. Seasonal selection.</p>
+        <div class="flex items-center justify-between">
+          <div><span class="text-2xl font-bold" style="color:var(--green-light);">₹1,899</span><span class="text-sm line-through ml-2" style="color:rgba(183,228,199,0.5);">₹2,596</span></div>
+          <a href="contact.html" class="btn-primary text-sm" style="padding:9px 20px; background:var(--green-light);">Order</a>
+        </div>
+      </div>
+      <div class="rounded-2xl p-7 reveal" style="background:rgba(255,255,255,0.07); border:1px solid rgba(82,183,136,0.25);">
+        <div class="text-4xl mb-4">🌵🌺🌿🌳</div>
+        <h3 class="text-xl font-bold mb-2" style="color:white;">Office Pack</h3>
+        <p class="text-sm mb-5" style="color:rgba(183,228,199,0.8);">5 low-maintenance air purifiers for a healthier, greener workspace.</p>
+        <div class="flex items-center justify-between">
+          <div><span class="text-2xl font-bold" style="color:var(--green-light);">₹2,499</span><span class="text-sm line-through ml-2" style="color:rgba(183,228,199,0.5);">₹3,495</span></div>
+          <a href="contact.html" class="btn-primary text-sm" style="padding:9px 20px; background:var(--green-light);">Order</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-6" style="background:var(--green-deep); color:rgba(183,228,199,0.7);">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center text-white" style="background:var(--green-mid);">🌿</div>
+      <span class="font-bold" style="font-family:'Playfair Display',serif; color:white;">Greenden</span>
+    </div>
+    <div class="flex gap-8 text-sm">
+      <a href="index.html" class="hover:text-white transition-colors">Home</a>
+      <a href="products.html" class="hover:text-white transition-colors">Products</a>
+      <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
+    </div>
+    <p class="text-xs">© 2024 Greenden · Made with 💚</p>
+  </div>
+</footer>
+
+<script>
+  let currentCategory = 'all';
+
+  function filterBy(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterProducts();
+  }
+
+  function filterProducts() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.product-card');
+    let visible = 0;
+    cards.forEach(card => {
+      const cat = card.dataset.category;
+      const name = card.dataset.name;
+      const catMatch = currentCategory === 'all' || cat === currentCategory;
+      const searchMatch = !query || name.includes(query);
+      if (catMatch && searchMatch) {
+        card.classList.add('show');
+        visible++;
+      } else {
+        card.classList.remove('show');
+      }
+    });
+    document.getElementById('noResults').classList.toggle('hidden', visible > 0);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 60);
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
